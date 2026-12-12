@@ -17,9 +17,10 @@ lint:
 	golangci-lint run
 
 # Regenerates docs/ from the schema, templates/ and examples/ (see the
-# go:generate lines in main.go). Needs terraform on PATH, or tfplugindocs
-# downloads one.
+# go:generate lines in tools/tools.go). tfplugindocs lives in its own module
+# under tools/, so its dependencies stay out of the provider's go.mod. Needs
+# terraform on PATH, or tfplugindocs downloads one.
 generate:
-	go generate ./...
+	cd tools && go generate ./...
 
 .PHONY: default build install test vet lint generate

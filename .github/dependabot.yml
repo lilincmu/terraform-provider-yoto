@@ -2,8 +2,7 @@
 # https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/configuration-options-for-dependency-updates
 version: 2
 updates:
-  # Maintain dependencies for Go modules. go.mod also carries the
-  # tfplugindocs tool directive, so its (many) indirect modules show up here.
+  # Maintain dependencies for the provider's Go module.
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
@@ -22,6 +21,19 @@ updates:
           - "*"
         exclude-patterns:
           - "github.com/hashicorp/terraform-plugin-*"
+  # The docs tooling (tfplugindocs) lives in its own module under tools/.
+  # It is not linked into the provider binary, so one grouped PR is enough.
+  - package-ecosystem: "gomod"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Etc/UTC"
+    groups:
+      "tools":
+        patterns:
+          - "*"
   - package-ecosystem: "github-actions"
     directory: "/"
     groups:

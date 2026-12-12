@@ -134,6 +134,9 @@ make lint      # golangci-lint, as in CI
 make generate  # regenerate docs/ from the schema, templates/ and examples/
 ```
 
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](SECURITY.md) for
+reporting vulnerabilities.
+
 CI (`.github/workflows/test.yml`) runs the same build, lint, generate check and tests on every pull request.
 The tests need no Yoto account. `internal/fakeyoto` mimics the API behaviour the provider relies on; see
 [DESIGN.md](DESIGN.md).
