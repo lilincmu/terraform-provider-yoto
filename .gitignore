@@ -1,0 +1,22 @@
+# Never commit tokens or credentials.
+credentials.json
+*.credentials.json
+.yoto/
+
+# Build output
+/terraform-provider-yoto
+/dist/
+
+# Terraform working files
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
+# Example media: local audio and images (often copyrighted) stay out of git.
+examples/**/stories/*
+!examples/**/stories/README.md
+examples/**/cover.*
+examples/**/icons/
