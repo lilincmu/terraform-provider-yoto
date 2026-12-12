@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/lilincmu/terraform-provider-yoto/security/advisories/new
+    about: Please report security issues privately, not as a public issue. See SECURITY.md.
+  - name: Terraform language or workflow questions
+    url: https://discuss.hashicorp.com/c/terraform-core
+    about: Questions about Terraform itself, rather than this provider, are best asked on HashiCorp Discuss.

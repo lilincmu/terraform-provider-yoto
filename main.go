@@ -19,11 +19,6 @@ import (
 	"github.com/lilincmu/terraform-provider-yoto/internal/provider"
 )
 
-// Format the examples and regenerate docs/ from the schema, templates/ and
-// examples/ (run with `make generate`).
-//go:generate terraform fmt -recursive ./examples/
-//go:generate go tool tfplugindocs generate --provider-name yoto
-
 // version and commit are set by goreleaser (see .goreleaser.yml).
 var (
 	version = "dev"
